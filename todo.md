@@ -37,4 +37,4 @@
 - [x] Add a localized clinic feedback flow with private local-first submission records
 - [x] Update Supabase schema, storage/RLS guidance, and the reusable delivery skill for sensitive clinic attachments
 - [x] Test language switching, Nepali completeness, attachments, chart-date edits, feedback, and storage-security contracts
-- [ ] Push the language, attachment, chart-date, and feedback enhancement to the public GitHub repository
+- [x] Push the language, attachment, chart-date, and feedback enhancement to the public GitHub repository
