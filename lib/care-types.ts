@@ -24,7 +24,32 @@ export type ChildProfile = {
   updatedAt: string;
 };
 
-export type CareState = { profile: ChildProfile; events: CareEvent[]; lastSyncedAt?: string; cloudOwnerId?: string; cloudRole?: "owner" | "viewer" | "editor" };
+export type ClinicAttachment = {
+  id: string;
+  childId: string;
+  kind: "vaccine_card" | "prescription";
+  fileName: string;
+  mimeType: string;
+  localUri?: string;
+  storagePath?: string;
+  remoteUri?: string;
+  createdAt: string;
+  recordedBy?: string;
+};
+
+export type ClinicFeedback = {
+  id: string;
+  childId: string;
+  clinicName?: string;
+  visitedAt: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  comment?: string;
+  createdAt: string;
+};
+
+export type ChartDateLabels = { start?: string; end?: string };
+
+export type CareState = { profile: ChildProfile; events: CareEvent[]; attachments: ClinicAttachment[]; feedback: ClinicFeedback[]; chartLabels: Partial<Record<"weight" | "height", ChartDateLabels>>; lastSyncedAt?: string; cloudOwnerId?: string; cloudRole?: "owner" | "viewer" | "editor" };
 
 export const eventMeta: Record<CareEventType, { label: string; nepali: string; icon: string; color: string }> = {
   feed: { label: "Feed", nepali: "खुवाइ", icon: "local-drink", color: "#176B5C" },
@@ -48,4 +73,7 @@ export const createId = () => {
 export const createEmptyState = (): CareState => ({
   profile: { id: createId(), name: "Your little one", preferredLanguage: "ne", updatedAt: new Date().toISOString() },
   events: [],
+  attachments: [],
+  feedback: [],
+  chartLabels: {},
 });

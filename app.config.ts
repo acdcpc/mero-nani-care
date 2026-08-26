@@ -92,6 +92,13 @@ const config: ExpoConfig = {
     "expo-router",
     "expo-notifications",
     [
+      "expo-image-picker",
+      {
+        photosPermission: "Allow $(PRODUCT_NAME) to select a vaccine card or prescription photo.",
+        cameraPermission: "Allow $(PRODUCT_NAME) to take a photo of a vaccine card or prescription.",
+      },
+    ],
+    [
       "expo-audio",
       {
         microphonePermission: "Allow $(PRODUCT_NAME) to access your microphone.",

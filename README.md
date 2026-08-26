@@ -42,4 +42,6 @@ For the sharing threat model and required staging verification, read [SECURITY_R
 
 Growth and vaccine panels intentionally display caregiver-entered measurements and manually recorded future dates only. They do not calculate a child’s medical growth status, height prediction, vaccine due dates, or missed-dose schedule. Obtain Nepal-specific clinical review before adding any clinical interpretation or national schedule content.
 
+Clinic summaries can hold locally selected vaccine-card and prescription photos. They are not embedded in PDF exports, are retained on the device by default, and require the private Supabase Storage migration before optional cloud synchronization. Clinic feedback is local-first and can be shared only through an explicit device share action.
+
 The interface plan is in [design.md](./design.md), the project worklist is in [todo.md](./todo.md), and the Supabase RLS schema is in [supabase/schema.sql](./supabase/schema.sql).

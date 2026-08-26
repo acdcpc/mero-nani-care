@@ -30,3 +30,11 @@
 - [x] Add quick-log presets, editable custom descriptions, and time/value selectors for relevant care events
 - [x] Test structured logging, chart calculations, dashboard states, PDF content, and migration security contracts
 - [x] Push the dashboard and chart enhancement to the public GitHub repository
+- [x] Add a clear Settings language toggle that switches the interface between Nepali and English
+- [x] Complete Nepali translations for all caregiver-facing text, feedback, attachments, charts, and error states
+- [x] Add private vaccine-card and prescription photo attachments to clinic summaries
+- [x] Add editable recorded dates for growth chart measurements
+- [x] Add a localized clinic feedback flow with private local-first submission records
+- [x] Update Supabase schema, storage/RLS guidance, and the reusable delivery skill for sensitive clinic attachments
+- [x] Test language switching, Nepali completeness, attachments, chart-date edits, feedback, and storage-security contracts
+- [ ] Push the language, attachment, chart-date, and feedback enhancement to the public GitHub repository

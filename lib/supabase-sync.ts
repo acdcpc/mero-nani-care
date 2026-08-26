@@ -34,7 +34,7 @@ export async function loadCloudCareState(childId: string): Promise<CareState> {
   if (eventError) throw eventError;
   const profile: ChildProfile = { id: child.id, name: child.name, birthDate: child.birth_date || undefined, gestationalWeeks: child.gestational_weeks ? String(child.gestational_weeks) : undefined, preferredLanguage: child.preferred_language === "en" ? "en" : "ne", updatedAt: child.updated_at };
   const events: CareEvent[] = (rows ?? []).map((row) => ({ id: row.id, childId: row.child_id, type: row.event_type as CareEvent["type"], occurredAt: row.occurred_at, detail: row.payload?.detail || undefined, value: row.payload?.value || undefined, note: row.payload?.note || undefined, reminderAt: row.payload?.reminderAt || undefined, measurements: row.payload?.measurements || undefined, createdAt: row.created_at, updatedAt: row.updated_at, recordedBy: row.recorded_by || undefined }));
-  return { profile, events, cloudOwnerId: child.owner_id, cloudRole: role, lastSyncedAt: new Date().toISOString() };
+  return { profile, events, attachments: [], feedback: [], chartLabels: {}, cloudOwnerId: child.owner_id, cloudRole: role, lastSyncedAt: new Date().toISOString() };
 }
 
 export async function deleteCloudCareEvent(eventId: string) {
