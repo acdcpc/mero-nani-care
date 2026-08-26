@@ -32,7 +32,7 @@ const env = {
   appSlug: "mero-nani-care",
   // S3 URL of the app logo - set this to the URL returned by generate_image when creating custom logo
   // Leave empty to use the default icon from assets/images/icon.png
-  logoUrl: "",
+  logoUrl: "/manus-storage/mero-nani-care-icon_ecc56902.png",
   scheme: schemeFromBundleId,
   iosBundleId: bundleId,
   androidPackage: bundleId,
@@ -83,9 +83,14 @@ const config: ExpoConfig = {
     bundler: "metro",
     output: "static",
     favicon: "./assets/images/favicon.png",
+    name: "Mero Nani Care",
+    shortName: "Nani Care",
+    themeColor: "#176B5C",
+    backgroundColor: "#FAF8F4",
   },
   plugins: [
     "expo-router",
+    "expo-notifications",
     [
       "expo-audio",
       {
