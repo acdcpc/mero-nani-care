@@ -44,4 +44,4 @@
 - [x] Add a clinician-reviewable Nepali clinic feedback taxonomy with local structured feedback capture
 - [x] Add local reminders for caregiver-recorded upcoming vaccines and medication doses
 - [x] Test reminder scheduling, Nepali taxonomy selection, migration contracts, and skill validation
-- [ ] Push the migration, taxonomy, reminder, and reusable-skill enhancement to the public GitHub repository
+- [x] Push the migration, taxonomy, reminder, and reusable-skill enhancement to the public GitHub repository
