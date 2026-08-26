@@ -1,5 +1,7 @@
 export type CareEventType = "feed" | "sleep" | "diaper" | "temperature" | "medicine" | "vaccine" | "appointment" | "growth" | "note";
 
+import type { ClinicFeedbackCategoryId } from "./clinic-feedback-taxonomy";
+
 export type CareEvent = {
   id: string;
   childId: string;
@@ -44,6 +46,8 @@ export type ClinicFeedback = {
   visitedAt: string;
   rating: 1 | 2 | 3 | 4 | 5;
   comment?: string;
+  categories?: ClinicFeedbackCategoryId[];
+  taxonomyVersion?: string;
   createdAt: string;
 };
 

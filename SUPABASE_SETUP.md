@@ -33,7 +33,17 @@ Create two ordinary test accounts. Account A must create a child, synchronize it
 
 Use a non-sensitive test image. Confirm that the `clinic-documents` bucket is **not public**, that only JPEG, PNG, and WebP files up to 5 MB are accepted, and that an unrelated test account cannot list, read, upload, or delete an object even when it knows the storage path. Confirm that a viewer can read a shared child’s permitted attachment only after invitation redemption, and that a revoked caregiver loses access. Do not use real vaccine cards or prescriptions until these checks pass.
 
+### Two-account RLS evidence checklist
+
+First apply `20260826_clinic_documents.sql` in the project SQL Editor after the base schema and caregiver-sharing migration. With two ordinary test accounts and a non-sensitive PNG or JPEG, record each result in the pilot log. Account A, as the owner, must upload and read its own object. Account B, invited as a viewer, must read the shared object but be unable to upload or remove it. Re-invite Account B as an editor and confirm that an upload works only under the path `child-id/account-b-user-id/...`; attempts to use Account A’s user-id path must fail. Finally, revoke Account B and confirm that both object reads and metadata reads fail. Remove the test rows and images when the checks finish.
+
 The app stores selected images locally first. A signed-in owner/editor can additionally synchronize an attachment to the private bucket after this migration is applied. Clinic feedback remains private on the user’s device and is only shared through the device share sheet when the user explicitly chooses that action.
+
+## Reminder and feedback-content boundaries
+
+The app schedules **local device reminders** only when a caregiver records a medicine, vaccine, or clinic visit and explicitly enters a reminder lead time. Medicine reminders do not calculate a dose or interval; they repeat the caregiver’s record and direct the family to the prescription or health worker. Vaccine and visit reminders are based only on the date/time the caregiver entered and ask the caregiver to confirm details with the clinic. Web/PWA use retains the record but cannot deliver a device-local notification.
+
+The Nepali clinic-feedback taxonomy is versioned as `ne-clinic-feedback-v1-review-needed`. It is a suggested organizational vocabulary, not clinician-approved health advice. Obtain written review from a Nepal clinician or partner clinic before representing the taxonomy as approved or using it for service-quality reporting.
 
 ## Free-tier guardrails
 

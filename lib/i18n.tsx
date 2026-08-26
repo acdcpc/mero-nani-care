@@ -1,6 +1,7 @@
 import { PropsWithChildren, createContext, useContext, useMemo } from "react";
 import { CareEventType, eventMeta } from "./care-types";
 import { useCare } from "./care-context";
+import { translationExtensions } from "./i18n-extension";
 
 export type AppLanguage = "ne" | "en";
 type Dictionary = Record<string, string>;
@@ -37,7 +38,7 @@ const ne: Dictionary = {
   languagePreference: "भाषा", selectLanguage: "इन्टरफेस भाषा छान्नुहोस्", nepaliLanguage: "नेपाली", englishLanguage: "अंग्रेजी", languageApplied: "भाषा परिवर्तन भयो", clinicDocuments: "क्लिनिक कागजात", clinicDocumentsBody: "खोप कार्ड वा औषधिको पर्चाको फोटो जोड्नुहोस्। निजी क्लाउड भण्डारण स्पष्ट रूपमा सेटअप नगरेसम्म यो यसै उपकरणमा रहन्छ।", vaccineCard: "खोप कार्ड", prescription: "औषधिको पर्चा", choosePhoto: "फोटो छान्नुहोस्", takePhoto: "फोटो खिच्नुहोस्", noDocuments: "अहिलेसम्म क्लिनिक कागजात जोडिएको छैन।", removeDocument: "कागजात हटाउनुहोस्", documentAdded: "कागजात जोडियो", documentPrivacy: "क्लिनिक कागजातका फोटो संवेदनशील हुन्छन्। विश्वासिलो व्यक्तिलाई मात्र देखाउनुहोस् वा साझा गर्नुहोस्।", cameraPermissionNeeded: "कागजातको फोटो खिच्न क्यामेरा अनुमति आवश्यक छ।", chartDateLabels: "चार्ट मिति लेबल", editChartDates: "मिति लेबल सम्पादन गर्नुहोस्", chartStartLabel: "सुरु मिति लेबल", chartEndLabel: "अन्त्य मिति लेबल", resetChartDates: "रेकर्ड भएको मिति प्रयोग गर्नुहोस्", chartLabelsSaved: "चार्ट मिति लेबल सेभ भयो", clinicFeedback: "क्लिनिक प्रतिक्रिया", clinicFeedbackBody: "क्लिनिक भेटको निजी नोट राख्नुहोस् वा उपकरणको साझा विकल्पबाट परिवारसँग साझा गर्नुहोस्।", clinicName: "क्लिनिकको नाम (ऐच्छिक)", visitDate: "भेट मिति", rating: "मूल्याङ्कन", feedbackComment: "के सम्झन वा साझा गर्न चाहनुहुन्छ? (ऐच्छिक)", saveFeedback: "प्रतिक्रिया सेभ गर्नुहोस्", shareFeedback: "प्रतिक्रिया साझा गर्नुहोस्", feedbackSaved: "प्रतिक्रिया यस उपकरणमा सेभ भयो", noFeedback: "अहिलेसम्म क्लिनिक प्रतिक्रिया सेभ गरिएको छैन।", feedbackPrivacy: "तपाईंले साझा नगरेसम्म प्रतिक्रिया यस उपकरणमै रहन्छ।", attachmentNotIncludedPdf: "जोडिएका फोटो PDF मा राखिँदैनन्; उचित अवस्थामा छुट्टै देखाउनुहोस्।",
 };
 
-const dictionaries: Record<AppLanguage, Dictionary> = { ne, en };
+const dictionaries: Record<AppLanguage, Dictionary> = { ne: { ...ne, ...translationExtensions.ne }, en: { ...en, ...translationExtensions.en } };
 type I18nValue = { language: AppLanguage; setLanguage: (language: AppLanguage) => Promise<void>; t: (key: string, variables?: Record<string, string | number>) => string; eventLabel: (type: CareEventType) => string; dateLocale: string };
 const I18nContext = createContext<I18nValue | undefined>(undefined);
 

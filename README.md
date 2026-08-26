@@ -42,6 +42,8 @@ For the sharing threat model and required staging verification, read [SECURITY_R
 
 Growth and vaccine panels intentionally display caregiver-entered measurements and manually recorded future dates only. They do not calculate a child’s medical growth status, height prediction, vaccine due dates, or missed-dose schedule. Obtain Nepal-specific clinical review before adding any clinical interpretation or national schedule content.
 
-Clinic summaries can hold locally selected vaccine-card and prescription photos. They are not embedded in PDF exports, are retained on the device by default, and require the private Supabase Storage migration before optional cloud synchronization. Clinic feedback is local-first and can be shared only through an explicit device share action.
+Clinic summaries can hold locally selected vaccine-card and prescription photos. They are not embedded in PDF exports, are retained on the device by default, and require the private Supabase Storage migration before optional cloud synchronization. Clinic feedback is local-first and can be shared only through an explicit device share action. Its Nepali topic list is a versioned, clinician-reviewable draft—not approved medical or service-quality guidance—until a Nepal clinical partner approves it.
+
+Local medicine, vaccine, and clinic-visit reminders require the caregiver to choose a time and grant device permission. The app uses the entered record and selected lead time only: it does not infer a vaccine schedule, medicine dose, or treatment interval. Native Android/iOS builds can deliver a local notification; the web/PWA retains the reminder in the care record.
 
 The interface plan is in [design.md](./design.md), the project worklist is in [todo.md](./todo.md), and the Supabase RLS schema is in [supabase/schema.sql](./supabase/schema.sql).

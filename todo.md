@@ -38,3 +38,10 @@
 - [x] Update Supabase schema, storage/RLS guidance, and the reusable delivery skill for sensitive clinic attachments
 - [x] Test language switching, Nepali completeness, attachments, chart-date edits, feedback, and storage-security contracts
 - [x] Push the language, attachment, chart-date, and feedback enhancement to the public GitHub repository
+- [x] Update and validate the reusable child-health delivery skill with migration verification, Nepali taxonomy, and reminder workflows
+- [ ] Apply the private clinic-document Supabase migration to the configured project (SQL editor submission remains blocked)
+- [ ] Verify cross-account clinic-document Storage RLS using isolated test users and non-sensitive images (requires the applied migration)
+- [x] Add a clinician-reviewable Nepali clinic feedback taxonomy with local structured feedback capture
+- [x] Add local reminders for caregiver-recorded upcoming vaccines and medication doses
+- [x] Test reminder scheduling, Nepali taxonomy selection, migration contracts, and skill validation
+- [ ] Push the migration, taxonomy, reminder, and reusable-skill enhancement to the public GitHub repository
