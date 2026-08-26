@@ -29,4 +29,4 @@
 - [x] Add a home dashboard for upcoming recorded vaccine schedules and recent caregiver logs
 - [x] Add quick-log presets, editable custom descriptions, and time/value selectors for relevant care events
 - [x] Test structured logging, chart calculations, dashboard states, PDF content, and migration security contracts
-- [ ] Push the dashboard and chart enhancement to the public GitHub repository
+- [x] Push the dashboard and chart enhancement to the public GitHub repository
