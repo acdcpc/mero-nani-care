@@ -15,7 +15,7 @@ export async function syncCareState(state: CareState): Promise<SyncResult> {
   }
   const personalEvents = state.events.filter((event) => !event.recordedBy || event.recordedBy === user.id);
   if (state.cloudRole !== "viewer" && personalEvents.length) {
-    const events = personalEvents.map((event) => ({ id: event.id, child_id: state.profile.id, owner_id: ownerId, recorded_by: event.recordedBy || user.id, event_type: event.type, occurred_at: event.occurredAt, payload: { detail: event.detail || null, value: event.value || null, note: event.note || null, reminderAt: event.reminderAt || null }, created_at: event.createdAt, updated_at: event.updatedAt }));
+    const events = personalEvents.map((event) => ({ id: event.id, child_id: state.profile.id, owner_id: ownerId, recorded_by: event.recordedBy || user.id, event_type: event.type, occurred_at: event.occurredAt, payload: { detail: event.detail || null, value: event.value || null, note: event.note || null, reminderAt: event.reminderAt || null, measurements: event.measurements || null }, created_at: event.createdAt, updated_at: event.updatedAt }));
     const eventResult = await supabase.from("care_events").upsert(events);
     if (eventResult.error) return { ok: false, message: eventResult.error.message };
   }
@@ -33,7 +33,7 @@ export async function loadCloudCareState(childId: string): Promise<CareState> {
   const { data: rows, error: eventError } = await supabase.from("care_events").select("id,child_id,event_type,occurred_at,payload,created_at,updated_at,recorded_by").eq("child_id", childId).order("occurred_at", { ascending: false });
   if (eventError) throw eventError;
   const profile: ChildProfile = { id: child.id, name: child.name, birthDate: child.birth_date || undefined, gestationalWeeks: child.gestational_weeks ? String(child.gestational_weeks) : undefined, preferredLanguage: child.preferred_language === "en" ? "en" : "ne", updatedAt: child.updated_at };
-  const events: CareEvent[] = (rows ?? []).map((row) => ({ id: row.id, childId: row.child_id, type: row.event_type as CareEvent["type"], occurredAt: row.occurred_at, detail: row.payload?.detail || undefined, value: row.payload?.value || undefined, note: row.payload?.note || undefined, reminderAt: row.payload?.reminderAt || undefined, createdAt: row.created_at, updatedAt: row.updated_at, recordedBy: row.recorded_by || undefined }));
+  const events: CareEvent[] = (rows ?? []).map((row) => ({ id: row.id, childId: row.child_id, type: row.event_type as CareEvent["type"], occurredAt: row.occurred_at, detail: row.payload?.detail || undefined, value: row.payload?.value || undefined, note: row.payload?.note || undefined, reminderAt: row.payload?.reminderAt || undefined, measurements: row.payload?.measurements || undefined, createdAt: row.created_at, updatedAt: row.updated_at, recordedBy: row.recorded_by || undefined }));
   return { profile, events, cloudOwnerId: child.owner_id, cloudRole: role, lastSyncedAt: new Date().toISOString() };
 }
 

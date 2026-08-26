@@ -18,6 +18,8 @@ Mero Nani Care is an Android-first Expo application with a responsive web versio
 | Nepali and English interface | Nepali is the default. Key interface labels, safety content, care summaries, and PDF output switch centrally. |
 | Clinic-summary PDF | Android generates and shares a local PDF; web opens a print window for Save as PDF. |
 | Multi-caregiver sharing | Supabase migration adds owner-controlled, single-use viewer/editor invitation codes and revocation. |
+| Recorded-care dashboard | Highlights manually recorded future vaccines or visits, recent logs, seven-day feed/sleep counts, and recorded weight/height trends. |
+| Structured quick logging | Offers common presets, custom details, explicit date/time selectors, temperature choices, and growth measurements with units and source. |
 
 ## Run locally
 
@@ -37,5 +39,7 @@ Expo, React Native, React Native Web, AsyncStorage, and the Supabase free tier c
 Read [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) before enabling sync. The mobile client uses only `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`. The service-role key must never be added to the application or public repository.
 
 For the sharing threat model and required staging verification, read [SECURITY_REVIEW.md](./SECURITY_REVIEW.md). The app includes the migration, but you must apply it in your Supabase SQL editor and test owner, caregiver, revoked-caregiver, and unrelated-account access before enrolling real families.
+
+Growth and vaccine panels intentionally display caregiver-entered measurements and manually recorded future dates only. They do not calculate a child’s medical growth status, height prediction, vaccine due dates, or missed-dose schedule. Obtain Nepal-specific clinical review before adding any clinical interpretation or national schedule content.
 
 The interface plan is in [design.md](./design.md), the project worklist is in [todo.md](./todo.md), and the Supabase RLS schema is in [supabase/schema.sql](./supabase/schema.sql).

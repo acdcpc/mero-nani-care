@@ -27,7 +27,7 @@ export function buildClinicSummary(childName: string, events: CareEvent[], days 
   start.setDate(start.getDate() - (days - 1));
   start.setHours(0, 0, 0, 0);
   const rangeEvents = sortCareEvents(events.filter((event) => new Date(event.occurredAt) >= start));
-  const groups = (["feed", "sleep", "diaper", "temperature", "medicine", "vaccine", "appointment"] as CareEventType[])
+  const groups = (["feed", "sleep", "diaper", "temperature", "medicine", "vaccine", "appointment", "growth"] as CareEventType[])
     .map((type) => ({ type, count: rangeEvents.filter((event) => event.type === type).length }))
     .filter((group) => group.count > 0);
   const nepali = language === "ne";
@@ -35,6 +35,6 @@ export function buildClinicSummary(childName: string, events: CareEvent[], days 
   return [
     `${labels.title} — ${days} ${nepali ? "दिन" : "days"}`, `${labels.child}: ${childName}`, `${labels.generated}: ${new Date().toLocaleString(nepali ? "ne-NP" : "en-US")}`, "", `${labels.events}:`,
     ...(groups.length ? groups.map((group) => `• ${nepali ? eventMeta[group.type].nepali : eventMeta[group.type].label}: ${group.count}`) : [`• ${labels.none}`]), "", `${labels.recent}:`,
-    ...(rangeEvents.slice(0, 12).map((event) => { const details = [event.detail, event.value, event.note].filter(Boolean).join(" · "); return `• ${new Date(event.occurredAt).toLocaleString(nepali ? "ne-NP" : "en-US")} — ${nepali ? eventMeta[event.type].nepali : eventMeta[event.type].label}${details ? `: ${details}` : ""}`; }) || [`• ${labels.noDetails}`]), "", labels.safety,
+    ...(rangeEvents.slice(0, 12).map((event) => { const measurements = event.measurements ? [event.measurements.weightKg ? `${event.measurements.weightKg} kg` : "", event.measurements.heightCm ? `${event.measurements.heightCm} cm` : ""].filter(Boolean).join(" · ") : ""; const details = [event.detail, event.value, measurements, event.note].filter(Boolean).join(" · "); return `• ${new Date(event.occurredAt).toLocaleString(nepali ? "ne-NP" : "en-US")} — ${nepali ? eventMeta[event.type].nepali : eventMeta[event.type].label}${details ? `: ${details}` : ""}`; }) || [`• ${labels.noDetails}`]), "", labels.safety,
   ].join("\n");
 }

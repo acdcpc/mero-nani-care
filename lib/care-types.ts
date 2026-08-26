@@ -1,4 +1,4 @@
-export type CareEventType = "feed" | "sleep" | "diaper" | "temperature" | "medicine" | "vaccine" | "appointment" | "note";
+export type CareEventType = "feed" | "sleep" | "diaper" | "temperature" | "medicine" | "vaccine" | "appointment" | "growth" | "note";
 
 export type CareEvent = {
   id: string;
@@ -8,6 +8,7 @@ export type CareEvent = {
   detail?: string;
   value?: string;
   note?: string;
+  measurements?: { weightKg?: number; heightCm?: number; headCircumferenceCm?: number; source?: "caregiver" | "clinic" };
   reminderAt?: string;
   recordedBy?: string;
   createdAt: string;
@@ -33,6 +34,7 @@ export const eventMeta: Record<CareEventType, { label: string; nepali: string; i
   medicine: { label: "Medicine", nepali: "औषधि", icon: "medication", color: "#7F5A92" },
   vaccine: { label: "Vaccine", nepali: "खोप", icon: "vaccines", color: "#397A68" },
   appointment: { label: "Visit", nepali: "भेटघाट", icon: "event", color: "#B77B18" },
+  growth: { label: "Growth", nepali: "वृद्धि", icon: "straighten", color: "#407B9E" },
   note: { label: "Note", nepali: "नोट", icon: "edit-note", color: "#52625C" },
 };
 

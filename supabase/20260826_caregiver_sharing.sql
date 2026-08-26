@@ -5,6 +5,8 @@ create extension if not exists pgcrypto with schema extensions;
 
 alter table public.care_events add column if not exists recorded_by uuid references auth.users(id) on delete set null;
 update public.care_events set recorded_by = owner_id where recorded_by is null;
+alter table public.care_events drop constraint if exists care_events_event_type_check;
+alter table public.care_events add constraint care_events_event_type_check check (event_type in ('feed', 'sleep', 'diaper', 'temperature', 'medicine', 'vaccine', 'appointment', 'growth', 'note'));
 
 create table if not exists public.child_caregiver_memberships (
   id uuid primary key default gen_random_uuid(),
@@ -44,6 +46,7 @@ grant execute on function public.can_access_mero_nani_child(uuid, text) to authe
 
 drop policy if exists "caregivers can view child" on public.children;
 create policy "caregivers can view child" on public.children for select to authenticated using (public.can_access_mero_nani_child(id, 'viewer'));
+drop policy if exists "owners manage their care events" on public.care_events;
 drop policy if exists "caregivers can view care events" on public.care_events;
 create policy "caregivers can view care events" on public.care_events for select to authenticated using (public.can_access_mero_nani_child(child_id, 'viewer'));
 drop policy if exists "editors can add care events" on public.care_events;

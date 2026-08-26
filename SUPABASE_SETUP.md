@@ -6,6 +6,8 @@ Mero Nani Care works fully offline before Supabase is configured. Cloud synchron
 
 Create a project at [Supabase](https://supabase.com/). In **Authentication**, enable email magic-link sign-in. Do not enable anonymous, public, or service-role access in the mobile app. Open the Supabase SQL Editor and run the SQL files in this exact order: [`supabase/schema.sql`](./supabase/schema.sql) and then [`supabase/20260826_caregiver_sharing.sql`](./supabase/20260826_caregiver_sharing.sql). Together they create the `children`, `care_events`, caregiver membership, and caregiver invitation tables, activate Row Level Security, and establish owner-controlled sharing functions.
 
+For a **new Supabase project**, you can instead run the single standalone script [`supabase/complete_caregiver_sharing_schema.sql`](./supabase/complete_caregiver_sharing_schema.sql). It includes the base child and care-event tables, structured growth-event support, all caregiver-sharing tables, secure RPCs, and the final RLS policy set. Do not run the standalone script after the two-file route unless you first review the SQL in a disposable staging project.
+
 ## Add public client configuration
 
 The app needs only the project URL and publishable/anon key. The anon key can be used in a mobile app only because the included schema applies Row Level Security. Never put a service-role key in this project or its public GitHub repository.

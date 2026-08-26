@@ -22,3 +22,11 @@
 - [x] Test bilingual flows, PDF output, onboarding order, and caregiver access boundaries
 - [ ] Apply the Supabase sharing migration and complete live owner/caregiver/revocation verification in Supabase
 - [x] Push the enhanced application to the public GitHub repository
+- [x] Package the completed child-health app delivery workflow as a reusable validated skill
+- [x] Finalize the complete Supabase caregiver-sharing migration script and verification guide
+- [x] Add growth, height, feeding, and sleep data structures with non-diagnostic chart presentation
+- [x] Add visual growth and recent-care breakdowns to the clinic-summary PDF
+- [x] Add a home dashboard for upcoming recorded vaccine schedules and recent caregiver logs
+- [x] Add quick-log presets, editable custom descriptions, and time/value selectors for relevant care events
+- [x] Test structured logging, chart calculations, dashboard states, PDF content, and migration security contracts
+- [ ] Push the dashboard and chart enhancement to the public GitHub repository

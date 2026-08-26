@@ -21,12 +21,16 @@ The visual direction is calm, warm, and practical rather than clinical or overly
 | Settings | Manages language, child profile, notifications, cloud-sync status, data export/deletion, and privacy information. |
 | First-run onboarding | Presents three warm, icon-led introduction screens before sign-in, with a progress indicator, a skip control, and language switching. |
 | Optional sign-in | Appears only after onboarding and uses a secure email link for cloud sync and caregiver sharing, while keeping a clear offline continuation path. |
+| Care dashboard | Highlights the next manually recorded vaccine or clinic visit, quick logs, recent care activity, seven-day feed/sleep counts, and recorded growth trend cards. |
+| Structured quick log | Provides event presets plus custom text, editable date/time, temperature selection, reminder controls, and a growth-measurement entry form. |
 
 ## Key user flows
 
 ### Fast care logging
 
 The caregiver opens Today, taps **Feed**, chooses breast/bottle/expressed milk, confirms the time, and returns to Today with a confirmation state. The same flow works for sleep, diaper, temperature, and medicine logs. The app saves first to the device and syncs later only if cloud sync is configured.
+
+For a structured record, the caregiver can choose a common preset or write a custom description, select a date and time, choose a common temperature value where applicable, and add a source-labelled weight, height, or head-circumference measurement. Measurement cards are clearly described as recorded trends rather than clinical interpretations.
 
 ### Clinic visit preparation
 
@@ -37,6 +41,8 @@ The caregiver can select **Export PDF**. Android generates a local PDF and opens
 ### Vaccine and appointment reminder
 
 The caregiver records a vaccine or appointment date. The app places a local reminder. Once the Supabase configuration and approved schedule are available, records can synchronize across the caregiver’s devices.
+
+The Today dashboard only highlights the next **manually recorded** future vaccine or appointment. It does not calculate a vaccine schedule from a date of birth or characterize a record as due, overdue, or missed.
 
 ### Caregiver handover
 
