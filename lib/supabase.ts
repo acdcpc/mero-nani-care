@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import * as Linking from "expo-linking";
 import { Platform } from "react-native";
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
@@ -22,7 +23,7 @@ export function getSupabase() {
 export async function requestSupabaseMagicLink(email: string) {
   const supabase = getSupabase();
   if (!supabase) throw new Error("Supabase is not configured yet.");
-  const redirectTo = Platform.OS === "web" && typeof window !== "undefined" ? window.location.origin : undefined;
+  const redirectTo = Platform.OS === "web" && typeof window !== "undefined" ? `${window.location.origin}/auth/callback` : Linking.createURL("auth/callback");
   return supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo } });
 }
 
@@ -32,4 +33,13 @@ export async function hydrateSupabaseWebSession() {
   if (!supabase) return;
   const code = new URL(window.location.href).searchParams.get("code");
   if (code) await supabase.auth.exchangeCodeForSession(code);
+}
+
+export async function hydrateSupabaseSessionFromUrl(url?: string | null) {
+  if (Platform.OS === "web") return hydrateSupabaseWebSession();
+  const supabase = getSupabase();
+  const target = url ?? await Linking.getInitialURL();
+  if (!supabase || !target) return;
+  const code = Linking.parse(target).queryParams?.code;
+  if (typeof code === "string") await supabase.auth.exchangeCodeForSession(code);
 }

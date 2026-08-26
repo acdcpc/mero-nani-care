@@ -22,7 +22,7 @@ export function countEventsInRange(events: CareEvent[], type: CareEventType, day
   return events.filter((event) => event.type === type && new Date(event.occurredAt) >= start).length;
 }
 
-export function buildClinicSummary(childName: string, events: CareEvent[], days = 7) {
+export function buildClinicSummary(childName: string, events: CareEvent[], days = 7, language: "ne" | "en" = "en") {
   const start = new Date();
   start.setDate(start.getDate() - (days - 1));
   start.setHours(0, 0, 0, 0);
@@ -30,9 +30,11 @@ export function buildClinicSummary(childName: string, events: CareEvent[], days 
   const groups = (["feed", "sleep", "diaper", "temperature", "medicine", "vaccine", "appointment"] as CareEventType[])
     .map((type) => ({ type, count: rangeEvents.filter((event) => event.type === type).length }))
     .filter((group) => group.count > 0);
+  const nepali = language === "ne";
+  const labels = nepali ? { title: "मेरो नानी केयर — हेरचाहकर्ता सारांश", child: "बालबालिका", generated: "तयार गरिएको", events: "रेकर्ड भएका घटना", recent: "हालका विवरण", none: "यस अवधिमा कुनै हेरचाह घटना रेकर्ड छैन।", noDetails: "विवरण उपलब्ध छैन।", safety: "यो हेरचाहकर्ता रेकर्ड हो, रोग निदान वा उपचार सिफारिस होइन।" } : { title: "Mero Nani Care — caregiver summary", child: "Child", generated: "Generated", events: "Recorded events", recent: "Recent details", none: "No care events recorded in this period.", noDetails: "No details available.", safety: "This is a caregiver record, not a diagnosis or treatment recommendation." };
   return [
-    `Mero Nani Care — ${days}-day caregiver summary`, `Child: ${childName}`, `Generated: ${new Date().toLocaleString()}`, "", "Recorded events:",
-    ...(groups.length ? groups.map((group) => `• ${eventMeta[group.type].label}: ${group.count}`) : ["• No care events recorded in this period."]), "", "Recent details:",
-    ...(rangeEvents.slice(0, 12).map((event) => { const details = [event.detail, event.value, event.note].filter(Boolean).join(" · "); return `• ${new Date(event.occurredAt).toLocaleString()} — ${eventMeta[event.type].label}${details ? `: ${details}` : ""}`; }) || ["• No details available."]), "", "This is a caregiver record, not a diagnosis or treatment recommendation.",
+    `${labels.title} — ${days} ${nepali ? "दिन" : "days"}`, `${labels.child}: ${childName}`, `${labels.generated}: ${new Date().toLocaleString(nepali ? "ne-NP" : "en-US")}`, "", `${labels.events}:`,
+    ...(groups.length ? groups.map((group) => `• ${nepali ? eventMeta[group.type].nepali : eventMeta[group.type].label}: ${group.count}`) : [`• ${labels.none}`]), "", `${labels.recent}:`,
+    ...(rangeEvents.slice(0, 12).map((event) => { const details = [event.detail, event.value, event.note].filter(Boolean).join(" · "); return `• ${new Date(event.occurredAt).toLocaleString(nepali ? "ne-NP" : "en-US")} — ${nepali ? eventMeta[event.type].nepali : eventMeta[event.type].label}${details ? `: ${details}` : ""}`; }) || [`• ${labels.noDetails}`]), "", labels.safety,
   ].join("\n");
 }

@@ -14,6 +14,10 @@ Mero Nani Care is an Android-first Expo application with a responsive web versio
 | Native local reminders | Implemented for Android/iOS where notification permission is granted. Web keeps reminders as recorded events. |
 | Optional Supabase sync | Implemented as an opt-in client path after free Supabase configuration and RLS setup. |
 | Responsive web and PWA shell | Includes a web manifest and basic service worker. |
+| First-run onboarding and optional sign-in | Onboarding always appears before email-link login; caregivers can continue offline without an account. |
+| Nepali and English interface | Nepali is the default. Key interface labels, safety content, care summaries, and PDF output switch centrally. |
+| Clinic-summary PDF | Android generates and shares a local PDF; web opens a print window for Save as PDF. |
+| Multi-caregiver sharing | Supabase migration adds owner-controlled, single-use viewer/editor invitation codes and revocation. |
 
 ## Run locally
 
@@ -31,5 +35,7 @@ Expo, React Native, React Native Web, AsyncStorage, and the Supabase free tier c
 ## Cloud sync
 
 Read [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) before enabling sync. The mobile client uses only `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`. The service-role key must never be added to the application or public repository.
+
+For the sharing threat model and required staging verification, read [SECURITY_REVIEW.md](./SECURITY_REVIEW.md). The app includes the migration, but you must apply it in your Supabase SQL editor and test owner, caregiver, revoked-caregiver, and unrelated-account access before enrolling real families.
 
 The interface plan is in [design.md](./design.md), the project worklist is in [todo.md](./todo.md), and the Supabase RLS schema is in [supabase/schema.sql](./supabase/schema.sql).

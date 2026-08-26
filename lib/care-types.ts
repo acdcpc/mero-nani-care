@@ -9,6 +9,7 @@ export type CareEvent = {
   value?: string;
   note?: string;
   reminderAt?: string;
+  recordedBy?: string;
   createdAt: string;
   updatedAt: string;
 };
@@ -22,7 +23,7 @@ export type ChildProfile = {
   updatedAt: string;
 };
 
-export type CareState = { profile: ChildProfile; events: CareEvent[]; lastSyncedAt?: string };
+export type CareState = { profile: ChildProfile; events: CareEvent[]; lastSyncedAt?: string; cloudOwnerId?: string; cloudRole?: "owner" | "viewer" | "editor" };
 
 export const eventMeta: Record<CareEventType, { label: string; nepali: string; icon: string; color: string }> = {
   feed: { label: "Feed", nepali: "खुवाइ", icon: "local-drink", color: "#176B5C" },

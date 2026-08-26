@@ -19,6 +19,8 @@ The visual direction is calm, warm, and practical rather than clinical or overly
 | Care team | Manages caregiver sharing permissions and a concise handover summary. This remains local until a Supabase account is configured. |
 | Learn and safety | Contains a clear app-safety statement and a short list of clinician-reviewed content placeholders that cannot be mistaken for diagnosis. |
 | Settings | Manages language, child profile, notifications, cloud-sync status, data export/deletion, and privacy information. |
+| First-run onboarding | Presents three warm, icon-led introduction screens before sign-in, with a progress indicator, a skip control, and language switching. |
+| Optional sign-in | Appears only after onboarding and uses a secure email link for cloud sync and caregiver sharing, while keeping a clear offline continuation path. |
 
 ## Key user flows
 
@@ -30,6 +32,8 @@ The caregiver opens Today, taps **Feed**, chooses breast/bottle/expressed milk, 
 
 The caregiver opens Clinic Summary, selects the last seven days, and shows or shares the generated summary. The summary reports entered events and does not provide a diagnosis or treatment suggestion.
 
+The caregiver can select **Export PDF**. Android generates a local PDF and opens the device share sheet; the web version opens a print window, from which the caregiver can choose **Save as PDF**. Exported content remains a caregiver record, not an official clinical record.
+
 ### Vaccine and appointment reminder
 
 The caregiver records a vaccine or appointment date. The app places a local reminder. Once the Supabase configuration and approved schedule are available, records can synchronize across the caregiver’s devices.
@@ -38,11 +42,19 @@ The caregiver records a vaccine or appointment date. The app places a local remi
 
 The caregiver opens Care Team and views a text-first handover of the most recent feed, sleep, diaper, temperature, and medicine events. Future cloud sharing will be consent-based and revocable.
 
+With Supabase configured and a user signed in, the child owner creates a time-limited, single-use viewer or editor code. The invited caregiver signs in, redeems the code, and accesses only the shared child’s records. The owner can revoke the membership at any time.
+
+### First-run to optional sign-in
+
+The user first sees a three-step introduction covering private care logging, clinic readiness, and caregiver-controlled sharing. On completion or skip, the app shows the optional email-link sign-in screen. The user can select **Continue without sign-in** and use the full offline log. Sign-in is required only for cloud synchronization and care-team sharing.
+
 ## Layout and interaction rules
 
 The primary tab bar holds **Today**, **Timeline**, **Care**, and **Settings**. The Today screen has a large primary action cluster near the lower-middle portion of the screen, avoiding a floating element that could conflict with navigation. Content cards use strong spacing, 44px-plus tap targets, simple iconography, and text labels rather than icons alone.
 
 Modal entry screens use sheets where appropriate. Screens with long content use a safe-area-aware scroll container. Buttons show a modest opacity or scale response, with haptic feedback on native platforms only. The design avoids dense charts and relies on readable timeline cards and summaries.
+
+The updated onboarding and login experience takes high-level inspiration from the reference product’s warm localized progression, but uses Mero Nani Care’s own teal-and-mint identity, original icon, original English and Nepali copy, and no copied source code, image, or clinical text. The interface language is selected centrally; every primary label, action, safety statement, and clinic summary adapts to Nepali or English.
 
 ## Color choices
 

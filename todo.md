@@ -14,3 +14,11 @@
 - [x] Add README, free-tier development guide, Supabase setup guide, and test coverage
 - [x] Run type checks, linting, and deterministic tests
 - [x] Create public GitHub repository mero-nani-care and push the completed code
+- [x] Review acdcpc/kapoori-ka and document reusable design and authentication patterns
+- [x] Add first-run onboarding that completes before the optional login screen
+- [x] Add complete Nepali and English localization for interface and caregiver content
+- [x] Export clinic summaries as shareable PDF documents
+- [x] Add consent-based multi-caregiver Supabase sharing with secure Row Level Security policies
+- [x] Test bilingual flows, PDF output, onboarding order, and caregiver access boundaries
+- [ ] Apply the Supabase sharing migration and complete live owner/caregiver/revocation verification in Supabase
+- [ ] Push the enhanced application to the public GitHub repository

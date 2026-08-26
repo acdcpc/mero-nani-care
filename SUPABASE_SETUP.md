@@ -4,7 +4,7 @@ Mero Nani Care works fully offline before Supabase is configured. Cloud synchron
 
 ## Create the free project
 
-Create a project at [Supabase](https://supabase.com/). In **Authentication**, enable email magic-link sign-in. Do not enable anonymous, public, or service-role access in the mobile app. Open the Supabase SQL Editor and run [`supabase/schema.sql`](./supabase/schema.sql). It creates the `children` and `care_events` tables, activates Row Level Security, and restricts records to the signed-in user.
+Create a project at [Supabase](https://supabase.com/). In **Authentication**, enable email magic-link sign-in. Do not enable anonymous, public, or service-role access in the mobile app. Open the Supabase SQL Editor and run the SQL files in this exact order: [`supabase/schema.sql`](./supabase/schema.sql) and then [`supabase/20260826_caregiver_sharing.sql`](./supabase/20260826_caregiver_sharing.sql). Together they create the `children`, `care_events`, caregiver membership, and caregiver invitation tables, activate Row Level Security, and establish owner-controlled sharing functions.
 
 ## Add public client configuration
 
@@ -18,6 +18,14 @@ The app needs only the project URL and publishable/anon key. The anon key can be
 ## Verify safely
 
 Run the application, open **Settings**, request an email sign-in link, then select **Sync private care records**. In the Supabase Table Editor, verify that each signed-in user sees only their own child and care-event records.
+
+## Configure redirects for email sign-in
+
+In Supabase **Authentication → URL Configuration**, add the exact deployed web callback as `https://YOUR-DOMAIN/auth/callback`. For Android development builds, add the exact Mero Nani Care custom-scheme callback shown by the app configuration, in the form `YOUR_APP_SCHEME://auth/callback`. Do not add broad wildcard redirects. Custom schemes do not work in Expo Go, so test email-link login in a development or production build.
+
+## Verify caregiver sharing before using real family records
+
+Create two ordinary test accounts. Account A must create a child, synchronize it, create a single-use caregiver code, and invite Account B as a viewer. Confirm that Account B can read the shared child only after redemption, cannot create care records as a viewer, and cannot see any unshared child. Repeat the test with an editor invitation, then revoke Account B and confirm that Account B can no longer read or write the child’s records. These checks are owner-console actions; the app source alone cannot prove the effective RLS policies in your Supabase project.
 
 ## Free-tier guardrails
 
