@@ -21,4 +21,4 @@
 - [x] Add consent-based multi-caregiver Supabase sharing with secure Row Level Security policies
 - [x] Test bilingual flows, PDF output, onboarding order, and caregiver access boundaries
 - [ ] Apply the Supabase sharing migration and complete live owner/caregiver/revocation verification in Supabase
-- [ ] Push the enhanced application to the public GitHub repository
+- [x] Push the enhanced application to the public GitHub repository
