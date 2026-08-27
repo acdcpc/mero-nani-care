@@ -4,7 +4,10 @@ export type GrowthMetric = "weight" | "height";
 export type TrendPoint = { id: string; measuredAt: string; value: number; label: string };
 export type CareDayCount = { date: string; count: number; shortLabel: string };
 
-const isoDate = (value: string) => new Date(value).toISOString().slice(0, 10);
+// Local-calendar date key (YYYY-MM-DD). Nepal sits at UTC+5:45, so an event's
+// UTC date often differs from the caregiver's local date; day buckets must use
+// the local calendar consistently or evening/early-morning logs land on the wrong day.
+export const localDateKey = (value: string | Date) => { const d = new Date(value); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const eventTime = (event: CareEvent) => new Date(event.occurredAt).getTime();
 
 export function growthTrend(events: CareEvent[], metric: GrowthMetric): TrendPoint[] {
@@ -13,7 +16,7 @@ export function growthTrend(events: CareEvent[], metric: GrowthMetric): TrendPoi
 
 export function careCountsByDay(events: CareEvent[], type: "feed" | "sleep", days = 7): CareDayCount[] {
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  return Array.from({ length: days }, (_, offset) => { const date = new Date(today); date.setDate(today.getDate() - (days - 1 - offset)); const key = isoDate(date.toISOString()); return { date: key, count: events.filter((event) => event.type === type && isoDate(event.occurredAt) === key).length, shortLabel: date.toLocaleDateString("en", { weekday: "narrow" }) }; });
+  return Array.from({ length: days }, (_, offset) => { const date = new Date(today); date.setDate(today.getDate() - (days - 1 - offset)); const key = localDateKey(date); return { date: key, count: events.filter((event) => event.type === type && localDateKey(event.occurredAt) === key).length, shortLabel: date.toLocaleDateString("en", { weekday: "narrow" }) }; });
 }
 
 export function recentCareDetails(events: CareEvent[], type: "feed" | "sleep", limit = 8) {

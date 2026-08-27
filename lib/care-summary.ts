@@ -1,14 +1,13 @@
 import { CareEvent, CareEventType, eventMeta } from "./care-types";
-
-const dateKey = (value: string) => new Date(value).toISOString().slice(0, 10);
+import { localDateKey } from "./care-insights";
 
 export function sortCareEvents(events: CareEvent[]) {
   return [...events].sort((a, b) => new Date(b.occurredAt).getTime() - new Date(a.occurredAt).getTime());
 }
 
 export function eventsForDate(events: CareEvent[], date = new Date()) {
-  const key = date.toISOString().slice(0, 10);
-  return sortCareEvents(events.filter((event) => dateKey(event.occurredAt) === key));
+  const key = localDateKey(date);
+  return sortCareEvents(events.filter((event) => localDateKey(event.occurredAt) === key));
 }
 
 export function lastEventOfType(events: CareEvent[], type: CareEventType) {
